@@ -1,0 +1,11 @@
+services:
+  opengateway-adapter:
+    build: .
+    network_mode: host
+    environment:
+      - OPENGATEWAY_API_KEY=${OPENGATEWAY_API_KEY:-}
+      - OPENGATEWAY_BASE_URL=${OPENGATEWAY_BASE_URL:-https://opengateway.gitlawb.com/v1}
+      - ADAPTER_HOST=0.0.0.0
+      - ADAPTER_PORT=8787
+      - ADAPTER_DEBUG=${ADAPTER_DEBUG:-}
+    restart: unless-stopped
